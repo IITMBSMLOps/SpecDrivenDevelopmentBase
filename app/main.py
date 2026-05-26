@@ -11,6 +11,9 @@ from app.reports import query
 
 app = FastAPI(title="SDD Workshop — Reports API", version="0.1.0")
 
+@app.get("/greet")
+def greet(name: str = "World"):
+    return {"message": f"Hello, {name}!"}
 
 @app.get("/health")
 def health() -> dict[str, str]:
@@ -51,3 +54,4 @@ def list_reports(
         offset=offset,
         limit=limit,
     )
+
