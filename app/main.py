@@ -8,12 +8,16 @@ from fastapi import FastAPI, HTTPException, Query
 
 from app.models import ReportListResponse, ReportPublic, ReportStatus
 from app.reports import query
-
+from app.farewell import farewell
 app = FastAPI(title="SDD Workshop — Reports API", version="0.1.0")
 
 @app.get("/greet")
 def greet(name: str = "World"):
     return {"message": f"Hello, {name}!"}
+
+@app.get("/farewell")
+def farewell_endpoint(name: str = "Friend"):
+    return farewell(name)
 
 @app.get("/health")
 def health() -> dict[str, str]:
