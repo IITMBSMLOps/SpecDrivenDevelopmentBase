@@ -6,7 +6,7 @@ from the HTTP layer (`main.py`) so it can be reused by any future export feature
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Iterable
 
 from app.data import all_reports
@@ -14,6 +14,14 @@ from app.models import Report, ReportStatus
 
 
 _SORTABLE_FIELDS = {"id", "title", "status", "owner", "amount", "created_at"}
+
+
+def _normalize_datetime(value: datetime | None) -> datetime | None:
+    if value is None:
+        return None
+    if value.tzinfo is None:
+        return value.replace(tzinfo=timezone.utc)
+    return value.astimezone(timezone.utc)
 
 
 def query(
@@ -28,6 +36,9 @@ def query(
 
     if sort not in _SORTABLE_FIELDS:
         raise ValueError(f"Unsupported sort field: {sort!r}")
+
+    date_from = _normalize_datetime(date_from)
+    date_to = _normalize_datetime(date_to)
 
     rows: Iterable[Report] = all_reports()
 
