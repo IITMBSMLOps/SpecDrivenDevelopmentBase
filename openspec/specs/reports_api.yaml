@@ -1,0 +1,126 @@
+openapi: 3.0.3
+info:
+  title: Reports API
+  version: 0.1.0
+paths:
+  /health:
+    get:
+      summary: Health check
+      description: Returns a simple JSON payload indicating service availability.
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [ok]
+                required: [status]
+  /reports:
+    get:
+      summary: List reports
+      description: |
+        Returns a paginated list of public report records.
+        Supports filtering by status and created date range, sorting, and pagination.
+      parameters:
+        - name: status
+          in: query
+          description: Filter reports by status.
+          required: false
+          schema:
+            type: string
+            enum: [pending, approved, rejected, archived]
+        - name: date_from
+          in: query
+          description: Lower bound on `created_at` (inclusive). ISO 8601 datetime.
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: date_to
+          in: query
+          description: Upper bound on `created_at` (inclusive). ISO 8601 datetime.
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: sort
+          in: query
+          description: Field used to order results.
+          required: false
+          schema:
+            type: string
+            enum: [id, title, status, owner, amount, created_at]
+            default: created_at
+        - name: descending
+          in: query
+          description: Whether to sort results descending.
+          required: false
+          schema:
+            type: boolean
+            default: true
+        - name: offset
+          in: query
+          description: Pagination offset.
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: limit
+          in: query
+          description: Page size (maximum 200).
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 20
+      responses:
+        '200':
+          description: Paginated report list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        title:
+                          type: string
+                        status:
+                          type: string
+                          enum: [pending, approved, rejected, archived]
+                        owner:
+                          type: string
+                        amount:
+                          type: number
+                        created_at:
+                          type: string
+                          format: date-time
+                      required: [id, title, status, owner, amount, created_at]
+                  total:
+                    type: integer
+                  offset:
+                    type: integer
+                  limit:
+                    type: integer
+                required: [items, total, offset, limit]
+        '400':
+          description: Invalid request parameters
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                required: [detail]
