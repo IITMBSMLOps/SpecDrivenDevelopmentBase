@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Tic-Tac-Toe Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1 class="logo-text">Tic<span>Tac</span>Toe</h1>
+            <p class="subtitle">Experience an unbeatable AI in high-fidelity dark-mode</p>
+        </header>
+
+        <main class="game-dashboard">
+            <!-- Game Panel containing controls & board -->
+            <section class="game-panel card">
+                <div class="mode-selector">
+                    <button id="mode-ai" class="btn btn-mode active" data-mode="ai">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="10" rx="2" ry="2"></rect>
+                            <circle cx="12" cy="5" r="2"></circle>
+                            <path d="M12 7v4M8 15h.01M16 15h.01"></path>
+                        </svg>
+                        Play vs AI
+                    </button>
+                    <button id="mode-human" class="btn btn-mode" data-mode="human">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                        Pass & Play
+                    </button>
+                </div>
+
+                <div class="turn-indicator-bar">
+                    <div id="turn-indicator" class="turn-indicator x-turn">
+                        <span class="indicator-mark">X</span>
+                        <span class="indicator-text">Your Turn</span>
+                    </div>
+                </div>
+
+                <div class="board-container">
+                    <div id="game-board" class="board">
+                        <button class="cell" data-index="0" id="cell-0"></button>
+                        <button class="cell" data-index="1" id="cell-1"></button>
+                        <button class="cell" data-index="2" id="cell-2"></button>
+                        <button class="cell" data-index="3" id="cell-3"></button>
+                        <button class="cell" data-index="4" id="cell-4"></button>
+                        <button class="cell" data-index="5" id="cell-5"></button>
+                        <button class="cell" data-index="6" id="cell-6"></button>
+                        <button class="cell" data-index="7" id="cell-7"></button>
+                        <button class="cell" data-index="8" id="cell-8"></button>
+                    </div>
+
+                    <!-- Overlay Modal for Game Over -->
+                    <div id="game-over-overlay" class="overlay hidden">
+                        <div class="overlay-content">
+                            <h2 id="game-result-title">Player X Wins!</h2>
+                            <p id="game-result-desc">A masterpiece of minimax prevention.</p>
+                            <button id="btn-restart" class="btn btn-primary">Play Again</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats & History Side Panel -->
+            <section class="stats-panel">
+                <div class="stats-grid">
+                    <div class="stat-card wins-x" id="stat-card-x">
+                        <div class="stat-label">Wins X</div>
+                        <div id="stat-wins-x" class="stat-val">0</div>
+                    </div>
+                    <div class="stat-card wins-o" id="stat-card-o">
+                        <div class="stat-label">Wins O</div>
+                        <div id="stat-wins-o" class="stat-val">0</div>
+                    </div>
+                    <div class="stat-card draws" id="stat-card-draw">
+                        <div class="stat-label">Draws</div>
+                        <div id="stat-draws" class="stat-val">0</div>
+                    </div>
+                </div>
+
+                <div class="history-card card">
+                    <h2>Recent Games</h2>
+                    <div id="history-list" class="history-list">
+                        <div class="empty-state">No games played yet</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>SDD Workshop • Tic Tac Toe served by FastAPI</p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

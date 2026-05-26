@@ -1,0 +1,58 @@
+{
+  "total_games": 10,
+  "wins_x": 5,
+  "wins_o": 0,
+  "draws": 5,
+  "recent_games": [
+    {
+      "timestamp": "2026-05-26 12:01:41",
+      "status": "won_x",
+      "opponent_type": "human"
+    },
+    {
+      "timestamp": "2026-05-26 12:01:26",
+      "status": "won_x",
+      "opponent_type": "human"
+    },
+    {
+      "timestamp": "2026-05-26 11:59:38",
+      "status": "won_x",
+      "opponent_type": "human"
+    },
+    {
+      "timestamp": "2026-05-26 11:59:20",
+      "status": "draw",
+      "opponent_type": "human"
+    },
+    {
+      "timestamp": "2026-05-26 11:50:26",
+      "status": "draw",
+      "opponent_type": "ai"
+    },
+    {
+      "timestamp": "2026-05-26 11:50:11",
+      "status": "draw",
+      "opponent_type": "ai"
+    },
+    {
+      "timestamp": "2026-05-26 11:49:51",
+      "status": "draw",
+      "opponent_type": "ai"
+    },
+    {
+      "timestamp": "2026-05-26 11:49:37",
+      "status": "draw",
+      "opponent_type": "ai"
+    },
+    {
+      "timestamp": "2026-05-26 04:33:49",
+      "status": "won_x",
+      "opponent_type": "human"
+    },
+    {
+      "timestamp": "2026-05-26 04:33:32",
+      "status": "won_x",
+      "opponent_type": "human"
+    }
+  ]
+}

@@ -3,13 +3,29 @@
 from __future__ import annotations
 
 from datetime import datetime
+import os
 
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 
 from app.models import ReportListResponse, ReportPublic, ReportStatus
 from app.reports import query
+from app.tic_tac_toe import router as tic_tac_toe_router
 
 app = FastAPI(title="SDD Workshop — Reports API", version="0.1.0")
+
+app.include_router(tic_tac_toe_router)
+
+# Mount the static files directory
+static_dir = os.path.join(os.path.dirname(__file__), "static")
+app.mount("/static", StaticFiles(directory=static_dir), name="static")
+
+
+@app.get("/")
+def get_home() -> FileResponse:
+    """Serve the interactive Tic Tac Toe dashboard frontend."""
+    return FileResponse(os.path.join(static_dir, "index.html"))
 
 
 @app.get("/health")
